@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Offline password generator, passphrase builder, and pattern-aware strength checker that runs locally in your browser.">
+  <title>KeyVault Local — Password Generator &amp; Strength Checker</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img class="brand-icon" src="./assets/icons/favicon.svg" alt="KeyVault Local padlock logo" width="34" height="34">
+        <span class="brand-name">KeyVault Local</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link is-active" href="./index.html" aria-current="page">Generator &amp; Checker</a>
+        <a class="nav-link" href="./pages/policy.html">Password Policy</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content" id="main-content">
+    <section class="hero">
+      <h1>Password Generator &amp; Strength Checker</h1>
+      <p>Create strong random passwords or passphrases using your browser's cryptographic generator, and inspect weak patterns in any password you type.</p>
+      <p class="privacy-banner">Offline by design: passwords are never stored, logged, or sent over the network.</p>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Tool sections">
+      <button class="tab-btn is-active" id="tab-generate" type="button" role="tab" aria-selected="true" aria-controls="panel-generate">Generate</button>
+      <button class="tab-btn" id="tab-check" type="button" role="tab" aria-selected="false" aria-controls="panel-check" tabindex="-1">Check</button>
+    </div>
+
+    <section id="panel-generate" role="tabpanel" aria-labelledby="tab-generate">
+      <div class="panel-grid">
+        <article class="card">
+          <h2 class="card-title">Settings</h2>
+
+          <div class="mode-switch" role="group" aria-label="Generation mode">
+            <button class="mode-btn is-active" id="mode-password" type="button" aria-pressed="true">Random password</button>
+            <button class="mode-btn" id="mode-passphrase" type="button" aria-pressed="false">Passphrase</button>
+          </div>
+
+          <div id="password-controls">
+            <div class="field">
+              <div class="field-row">
+                <label class="field-label" for="pw-length">Length</label>
+                <span class="value-pill" id="pw-length-value">16</span>
+              </div>
+              <input id="pw-length" type="range" min="8" max="64" value="16">
+              <div class="range-scale">
+                <span>8</span>
+                <span>36</span>
+                <span>64</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <p class="field-label" id="charset-heading">Character sets</p>
+              <div class="toggle-grid" role="group" aria-labelledby="charset-heading">
+                <label class="check-row" for="set-lower">
+                  <input id="set-lower" type="checkbox" checked>
+                  <span>Lowercase (a–z)</span>
+                </label>
+                <label class="check-row" for="set-upper">
+                  <input id="set-upper" type="checkbox" checked>
+                  <span>Uppercase (A–Z)</span>
+                </label>
+                <label class="check-row" for="set-digits">
+                  <input id="set-digits" type="checkbox" checked>
+                  <span>Digits (0–9)</span>
+                </label>
+                <label class="check-row" for="set-symbols">
+                  <input id="set-symbols" type="checkbox" checked>
+                  <span>Symbols (!@#$...)</span>
+                </label>
+              </div>
+              <p class="error-text" id="charset-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="check-row" for="exclude-similar">
+                <input id="exclude-similar" type="checkbox" checked>
+                <span>Exclude similar characters (0, O, o, 1, l, I, |)</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="passphrase-controls" class="is-hidden">
+            <div class="field">
+              <div class="field-row">
+                <label class="field-label" for="pp-words">Number of words</label>
+                <span class="value-pill" id="pp-words-value">4</span>
+              </div>
+              <input id="pp-words" type="range" min="4" max="6" value="4">
+              <div class="range-scale">
+                <span>4 words</span>
+                <span>5 words</span>
+                <span>6 words</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="pp-separator">Separator</label>
+              <select id="pp-separator" class="select-input">
+                <option value="-">Hyphen (-)</option>
+                <option value="_">Underscore (_)</option>
+                <option value=".">Dot (.)</option>
+                <option value=" ">Space ( )</option>
+                <option value="/">Slash (/)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="check-row" for="pp-number">
+                <input id="pp-number" type="checkbox">
+                <span>Append a random 2-digit number (00–99)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <label class="field-label" for="pw-quantity">Quantity (batch)</label>
+              <span class="value-pill" id="pw-quantity-value">1</span>
+            </div>
+            <input id="pw-quantity" type="range" min="1" max="20" value="1">
+            <div class="range-scale">
+              <span>1</span>
+              <span>10</span>
+              <span>20</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="generate-btn" type="button">Generate new</button>
+        </article>
+
+        <article class="card">
+          <h2 class="card-title">Generated output</h2>
+
+          <div class="output-toolbar">
+            <button class="btn btn-secondary btn-sm" id="copy-all-btn" type="button">Copy all</button>
+            <button class="btn btn-secondary btn-sm" id="download-btn" type="button">Download .txt</button>
+            <button class="btn btn-secondary btn-sm" id="print-card-btn" type="button">Print recovery card</button>
+          </div>
+
+          <ul class="output-list" id="output-list" aria-label="Generated passwords"></ul>
+
+          <div class="meter-box" id="gen-meter" aria-live="polite">
+            <div class="meter-head">
+              <span class="meter-label">Estimated strength</span>
+              <span class="band-badge band-very-strong" id="gen-band">Very strong</span>
+            </div>
+            <div class="meter-track" role="progressbar" aria-label="Generated password strength" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="gen-progress">
+              <div class="meter-fill fill-very-strong" id="gen-fill"></div>
+            </div>
+            <div class="meter-stats">
+              <div class="stat-tile">
+                <span class="stat-name">Entropy</span>
+                <span class="stat-val" id="gen-entropy">0 bits</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-name">Pool size</span>
+                <span class="stat-val" id="gen-pool">0</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-name">Crack time (10¹⁰/s)</span>
+                <span class="stat-val" id="gen-crack-time">—</span>
+              </div>
+            </div>
+            <div class="memorability-row is-hidden" id="memorability-box">
+              <span>Memorability score: <strong id="mem-score">0/100</strong></span>
+              <span id="mem-label">—</span>
+            </div>
+          </div>
+
+          <aside class="note-box">
+            <strong>Privacy note:</strong> Only your settings above are saved in <code>localStorage</code> under <code>pw:settings</code>. No generated password or history is kept. Clear your clipboard after pasting into another app.
+          </aside>
+        </article>
+      </div>
+    </section>
+
+    <section id="panel-check" class="is-hidden" role="tabpanel" aria-labelledby="tab-check">
+      <div class="panel-grid">
+        <article class="card">
+          <h2 class="card-title">Test a password</h2>
+
+          <div class="field">
+            <label class="field-label" for="check-input">Password to inspect</label>
+            <div class="password-field-wrap">
+              <input id="check-input" class="text-input" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Type or paste a password locally">
+              <button class="btn btn-secondary btn-sm" id="toggle-visibility" type="button" aria-pressed="false" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div class="output-toolbar">
+            <button class="btn btn-secondary btn-sm" id="clear-check-btn" type="button">Clear input</button>
+          </div>
+
+          <div class="meter-box" id="check-meter" aria-live="polite">
+            <div class="meter-head">
+              <span class="meter-label">Pattern-aware strength</span>
+              <span class="band-badge band-weak" id="check-band">Waiting</span>
+            </div>
+            <div class="meter-track" role="progressbar" aria-label="Checked password strength" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="check-progress">
+              <div class="meter-fill fill-weak" id="check-fill"></div>
+            </div>
+            <div class="meter-stats">
+              <div class="stat-tile">
+                <span class="stat-name">Adjusted entropy</span>
+                <span class="stat-val" id="check-entropy">—</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-name">Crack time (10¹⁰/s)</span>
+                <span class="stat-val" id="check-crack-time">—</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-name">Unique chars</span>
+                <span class="stat-val" id="check-unique">—</span>
+              </div>
+            </div>
+            <p class="compare-note" id="compare-note">Strength is estimated from detected patterns, not just character-set size.</p>
+          </div>
+
+          <aside class="note-box">
+            <strong>Honest limit:</strong> This checker compares against a local list of 550 weak passwords and pattern rules. It does <strong>not</strong> check online breach or leaked-password databases.
+          </aside>
+        </article>
+
+        <article class="card">
+          <h2 class="card-title">Score breakdown &amp; advice</h2>
+
+          <div class="empty-state" id="check-empty">
+            Type any password on the left to inspect its weak patterns, realistic entropy, and steps to strengthen it.
+          </div>
+
+          <div id="check-results" class="is-hidden">
+            <ul class="breakdown-list" id="breakdown-list"></ul>
+            <h3 class="card-title sub-title">How to improve</h3>
+            <ul class="advice-list" id="advice-list"></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shortcut-bar" aria-label="Keyboard shortcuts">
+      <span>Shortcuts:</span>
+      <span><kbd>G</kbd> Generate</span>
+      <span><kbd>C</kbd> Copy first</span>
+      <span><kbd>1</kbd> Generate tab</span>
+      <span><kbd>2</kbd> Check tab</span>
+    </section>
+
+    <section class="print-card" id="print-card" aria-label="Printable recovery card">
+      <h2>KeyVault Local — Recovery Card</h2>
+      <p id="print-meta-line">Generated offline in browser.</p>
+      <ol class="print-list" id="print-list"></ol>
+      <p class="print-meta">Store this sheet in a locked place away from shared desks. Destroy it once saved inside a password manager. Never photograph or email this card.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>KeyVault Local — 100% client-side, offline security utility</span>
+      <span>Assumed offline attack rate: 10¹⁰ guesses/second (average case)</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

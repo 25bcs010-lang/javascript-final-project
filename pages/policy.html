@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Department password policy guide explaining length, randomness, offline attack rates, and safe password habits.">
+  <title>Password Policy Guide — KeyVault Local</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-icon" src="../assets/icons/favicon.svg" alt="KeyVault Local padlock logo" width="34" height="34">
+        <span class="brand-name">KeyVault Local</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="../index.html">Generator &amp; Checker</a>
+        <a class="nav-link is-active" href="./policy.html" aria-current="page">Password Policy</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content" id="main-content">
+    <section class="hero">
+      <h1>Department Password Policy Guide</h1>
+      <p>Plain rules for choosing, storing, and rotating passwords for lab computers, college portals, and personal accounts.</p>
+    </section>
+
+    <div class="policy-stack">
+      <div class="policy-grid">
+        <article class="card">
+          <h2 class="card-title">Minimum requirements</h2>
+          <ul class="advice-list">
+            <li>Use at least <strong>12 characters</strong> for everyday sites and <strong>16+ characters</strong> for email, banking, and GitHub.</li>
+            <li>For memorable passwords, pick <strong>5 or 6 unrelated words</strong> from a large wordlist instead of tweaking one familiar word.</li>
+            <li>Never reuse the same password across two portals.</li>
+            <li>Turn on two-factor authentication (2FA) whenever the service supports it.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2 class="card-title">What attackers guess first</h2>
+          <ul class="advice-list">
+            <li>Top leaked passwords such as <span class="code-chip">password123</span> and <span class="code-chip">admin123</span>.</li>
+            <li>Simple letter swaps like <span class="code-chip">P@ssw0rd</span> or adding <span class="code-chip">!</span> at the end.</li>
+            <li>Keyboard walks (<span class="code-chip">qwertyuiop</span>, <span class="code-chip">asdfgh</span>) and straight runs (<span class="code-chip">123456</span>, <span class="code-chip">abcdef</span>).</li>
+            <li>Birth years, graduation years (<span class="code-chip">2025</span>, <span class="code-chip">2026</span>), and repeated characters (<span class="code-chip">aaa111</span>).</li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="card">
+        <h2 class="card-title">Why randomness and math matter</h2>
+        <div class="policy-table-wrap">
+          <table class="policy-table">
+            <thead>
+              <tr>
+                <th scope="col">Concept</th>
+                <th scope="col">What it means in practice</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="code-chip">crypto.getRandomValues()</span></td>
+                <td>Reads unpredictable values from the operating system. Unlike <span class="code-chip">Math.random()</span>, it is designed for security tools.</td>
+              </tr>
+              <tr>
+                <td>Rejection sampling</td>
+                <td>Drops out-of-range random numbers before applying modulo so every symbol in the pool has an equal chance.</td>
+              </tr>
+              <tr>
+                <td>Entropy in bits</td>
+                <td>Measures how many guesses an attacker needs on average: <span class="code-chip">2^(bits - 1)</span> divided by guesses per second.</td>
+              </tr>
+              <tr>
+                <td>Pool size vs. patterns</td>
+                <td>Pool math assumes pure randomness. Human passwords contain words, years, and habits, so real entropy is far lower.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="card-title">Security trade-offs to keep in mind</h2>
+        <ul class="advice-list">
+          <li>A 4-word passphrase from a 1,024-word list gives about <strong>40 bits</strong> of entropy — easy to remember, but roughly under a minute against a fast offline GPU rig at 10¹⁰ guesses/second. Using 6 words raises it to 60 bits (around two years).</li>
+          <li>Offline tools cannot check whether a password appeared in an external breach. Use this app to evaluate structure and generate fresh unique passwords.</li>
+          <li>Do not paste sensitive passwords onto untrusted computers or leave copied passwords sitting in a shared clipboard.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>KeyVault Local — Offline by design</span>
+      <span><a href="../index.html">Back to Generator &amp; Checker</a></span>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/policy.js"></script>
+</body>
+</html>
