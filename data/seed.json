@@ -1,0 +1,10 @@
+{
+  "sampleCases": [
+    { "label": "Common word with digits", "input": "password123", "expectedBand": "Weak" },
+    { "label": "Leetspeak substitution", "input": "P@ssw0rd", "expectedBand": "Weak" },
+    { "label": "Keyboard walk", "input": "qwertyuiop", "expectedBand": "Weak" },
+    { "label": "Repeated characters and year", "input": "aaa1112026", "expectedBand": "Weak" },
+    { "label": "Long random string", "input": "vK9#mP2$xL7@qR4!nW8&", "expectedBand": "Very strong" }
+  ],
+  "assumedGuessesPerSecond": 10000000000
+}

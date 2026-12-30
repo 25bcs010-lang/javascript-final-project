@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 680" width="375" height="680">
+  <rect width="375" height="680" fill="#f4f6f8"/>
+  <rect x="12" y="12" width="351" height="72" rx="8" fill="#ffffff" stroke="#b8c4d0" stroke-width="2"/>
+  <rect x="24" y="24" width="24" height="24" rx="5" fill="#0f6270"/>
+  <text x="56" y="41" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#16202a">KeyVault Local</text>
+  <rect x="24" y="54" width="90" height="20" rx="4" fill="#e3f1f3"/>
+  <rect x="120" y="54" width="80" height="20" rx="4" fill="#edf1f5"/>
+  <rect x="206" y="54" width="76" height="20" rx="4" fill="#edf1f5"/>
+
+  <text x="16" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#16202a">Password Generator</text>
+  <rect x="16" y="124" width="343" height="24" rx="5" fill="#e3f1f3"/>
+  <text x="26" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#0f6270">Offline: passwords never leave browser</text>
+
+  <rect x="16" y="160" width="343" height="40" rx="8" fill="#e2e8ef"/>
+  <rect x="20" y="164" width="166" height="32" rx="6" fill="#ffffff"/>
+  <text x="103" y="185" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f6270">Generate</text>
+  <text x="272" y="185" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#4a5968">Check</text>
+
+  <rect x="16" y="214" width="343" height="218" rx="10" fill="#ffffff" stroke="#b8c4d0" stroke-width="2"/>
+  <text x="30" y="238" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#16202a">Settings (stacked)</text>
+  <rect x="30" y="250" width="152" height="26" rx="6" fill="#e3f1f3"/>
+  <rect x="192" y="250" width="152" height="26" rx="6" fill="#edf1f5"/>
+  <line x1="30" y1="296" x2="344" y2="296" stroke="#b8c4d0" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="96" cy="296" r="7" fill="#0f6270"/>
+  <rect x="30" y="314" width="314" height="24" rx="5" fill="#f4f6f8" stroke="#c8d1dc"/>
+  <rect x="30" y="344" width="314" height="24" rx="5" fill="#f4f6f8" stroke="#c8d1dc"/>
+  <rect x="30" y="380" width="314" height="36" rx="7" fill="#0f6270"/>
+  <text x="187" y="403" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Generate new</text>
+
+  <rect x="16" y="446" width="343" height="190" rx="10" fill="#ffffff" stroke="#b8c4d0" stroke-width="2"/>
+  <text x="30" y="470" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#16202a">Output &amp; Strength</text>
+  <rect x="30" y="482" width="314" height="36" rx="6" fill="#f4f6f8" stroke="#c8d1dc"/>
+  <rect x="30" y="532" width="314" height="10" rx="5" fill="#156f36"/>
+  <rect x="30" y="554" width="152" height="34" rx="6" fill="#f4f6f8" stroke="#d5dce4"/>
+  <rect x="192" y="554" width="152" height="34" rx="6" fill="#f4f6f8" stroke="#d5dce4"/>
+  <rect x="30" y="596" width="314" height="28" rx="6" fill="#f4f6f8" stroke="#d5dce4"/>
+
+  <text x="187" y="660" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#4a5968">Mobile Wireframe (375px) — KeyVault Local</text>
+</svg>
