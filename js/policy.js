@@ -1,14 +1,13 @@
-import { loadSettings, saveSettings } from "./storage.js";
-import { applyTheme } from "./ui.js";
+(function (app) {
+  const settings = app.loadSettings();
+  app.applyTheme(settings.theme);
 
-const settings = loadSettings();
-applyTheme(settings.theme);
-
-const toggleBtn = document.getElementById("theme-toggle");
-if (toggleBtn) {
-  toggleBtn.addEventListener("click", () => {
-    settings.theme = settings.theme === "dark" ? "light" : "dark";
-    applyTheme(settings.theme);
-    saveSettings(settings);
-  });
-}
+  const toggleBtn = document.getElementById("theme-toggle");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      settings.theme = settings.theme === "dark" ? "light" : "dark";
+      app.applyTheme(settings.theme);
+      app.saveSettings(settings);
+    });
+  }
+})(window.KeyVault);

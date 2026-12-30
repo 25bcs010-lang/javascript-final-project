@@ -60,5 +60,5 @@ Solo build by `25bcs010-lang` (`25bcs010@kgcas.com`): planning, UI/CSS, cryptogr
 ## Risks and How They Are Handled
 - **Modulo bias or predictable output:** avoided by using `Uint32Array`, `crypto.getRandomValues()`, and rejection sampling in `randInt()`, then verified across 1,000 generated passwords.
 - **Misleading strength estimates:** handled by subtracting predictable pattern spans (common list, keyboard walks, repeats, runs, dates, words) instead of relying on pool size alone.
-- **ES modules blocked on `file://`:** documented in `README.md` with Live Server instructions and hosted via HTTPS on GitHub Pages, Netlify, and Vercel.
+- **Double-click compatibility (`file://`):** solved by loading ordered `<script>` files under a single `window.KeyVault` namespace instead of ES modules, so `index.html` works straight off disk as well as on GitHub Pages, Netlify, and Vercel.
 - **Disabled `localStorage` or Clipboard API:** wrapped in `try/catch` with in-memory defaults and a textarea fallback for copying.

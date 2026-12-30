@@ -1,4 +1,5 @@
-export const WORD_LIST = [
+window.KeyVault = window.KeyVault || {};
+window.KeyVault.WORD_LIST = [
   "able", "abode", "above", "adapt", "adopt", "again", "aged", "ahead", "alert", "alive",
   "alone", "alter", "amend", "amuse", "angle", "apart", "april", "arch", "armed", "army",
   "aroma", "arrow", "atlas", "audio", "auto", "avoid", "aware", "baby", "badge", "bald",

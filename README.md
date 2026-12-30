@@ -38,7 +38,7 @@ People often pick short, predictable passwords (like a familiar word plus a year
 ## Tech Stack
 - **HTML5:** semantic structure (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`), accessible labels, `aria-live` meter and toast
 - **CSS3:** Flexbox, Grid, custom properties (`:root`), light/dark themes, media queries isolated in `css/responsive.css`, print stylesheet
-- **Vanilla JavaScript (ES6 modules):** DOM APIs, Web Crypto API (`crypto.getRandomValues`), `localStorage` (settings only), Clipboard API with fallback, `Blob` downloads
+- **Vanilla JavaScript (ES6+):** DOM APIs, Web Crypto API (`crypto.getRandomValues`), `localStorage` (settings only), Clipboard API with fallback, `Blob` downloads, loaded via ordered `<script>` tags under a shared `window.KeyVault` namespace so `index.html` works both when double-clicked (`file://`) and when hosted over HTTPS
 - **External libraries:** None
 
 ## Screenshots
@@ -142,7 +142,7 @@ password-strength-toolkit/
    git clone <your-repo-url>
    cd password-strength-toolkit
    ```
-2. Because the app uses ES6 modules (`import` / `export`), browsers block loading them directly over `file://`. Open `index.html` using **VS Code Live Server** (right-click `index.html` → *Open with Live Server*), or run any static server such as:
+2. Open `index.html` directly by double-clicking it in your browser — no server is required. You can also serve it with **VS Code Live Server** or:
    ```bash
    python -m http.server 8000
    ```
