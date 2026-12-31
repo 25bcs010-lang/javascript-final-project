@@ -5,15 +5,14 @@
 **Important privacy promise: passwords never leave your browser.** Every password you generate or type is processed locally in memory. The app makes zero network requests and never saves any password or password history anywhere.
 
 ## Live Demo
-- GitHub Repository: *(pending — will be added once pushed)*
-- GitHub Pages: *(pending — enable Pages on `main` branch after pushing)*
-- Netlify (Primary): *(pending — connect repository after pushing)*
-- Vercel (Backup): *(pending — import repository after pushing)*
+- **GitHub Repository:** https://github.com/25bcs010-lang/javascript-final-project
+- **GitHub Pages (Live):** https://25bcs010-lang.github.io/javascript-final-project/
+- *(Netlify/Vercel deployment skipped in favor of GitHub Pages; `netlify.toml` and `vercel.json` remain included in the repo if needed later.)*
 
 ## Author
-| Handle | Email | Role |
-|---|---|---|
-| `25bcs010-lang` | `25bcs010@kgcas.com` | Solo developer — planning, UI/CSS, crypto & checker logic, testing, docs |
+| Name | Register No | GitHub / Email | Trainer | Role |
+|---|---|---|---|---|
+| Ashvanth P S | `25BCS010` | `25bcs010-lang` / `25bcs010@kgcas.com` | Mr. Dhileeban | Solo developer — planning, UI/CSS, crypto & checker logic, testing, docs |
 
 ## Problem Statement
 People often pick short, predictable passwords (like a familiar word plus a year) or paste sensitive passwords into random websites to test them. KeyVault Local gives students and everyday users a simple offline page that builds unpredictable passwords with `crypto.getRandomValues()` and flags weak patterns honestly before a password is used.
@@ -43,9 +42,9 @@ People often pick short, predictable passwords (like a familiar word plus a year
 
 ## Screenshots
 
-| Generate (Light) | Check (Pattern-Aware) | Dark Mode | Mobile (375px) |
-|---|---|---|---|
-| ![Generate tab light mode](assets/images/desktop-generate.png) | ![Check tab analyzing P@ssw0rd!2026](assets/images/desktop-check.png) | ![Generate tab dark mode](assets/images/desktop-dark.png) | ![Mobile view at 375px](assets/images/mobile-generate.png) |
+| Generate (Light) | Check (Pattern-Aware) | Dark Mode | Policy Page | Mobile (375px) |
+|---|---|---|---|---|
+| ![Generate tab light mode](assets/images/desktop-generate.png) | ![Check tab analyzing P@ssw0rd!2026](assets/images/desktop-check.png) | ![Generate tab dark mode](assets/images/desktop-dark.png) | ![Department password policy page](assets/images/desktop-policy.png) | ![Mobile view at 375px](assets/images/mobile-generate.png) |
 
 ## How the Security Math Works
 
@@ -103,9 +102,11 @@ password-strength-toolkit/
 ├── docs/
 │   ├── proposal.md
 │   ├── presentation.pdf
+│   ├── capstone-project-report.pdf
 │   └── wireframes/
-│       ├── desktop-wireframe.svg
-│       └── mobile-wireframe.svg
+│       ├── mobile-wireframe.svg
+│       ├── tablet-wireframe.svg
+│       └── desktop-wireframe.svg
 ├── css/
 │   ├── style.css
 │   └── responsive.css

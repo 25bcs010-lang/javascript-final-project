@@ -55,7 +55,7 @@ No password input or generated password is ever persisted.
 None. The app is offline by design and relies only on built-in browser APIs (`crypto.getRandomValues`, `localStorage`, Clipboard API, `Blob` download, `window.print`).
 
 ## Ownership
-Solo build by `25bcs010-lang` (`25bcs010@kgcas.com`): planning, UI/CSS, cryptographic generation, checker heuristics, testing, documentation, and deployment configs.
+Solo build by **Ashvanth P S** (`25BCS010`, `25bcs010-lang`, `25bcs010@kgcas.com`) under the guidance of **Mr. Dhileeban** (Technical Trainer, KGCAS): planning, UI/CSS, cryptographic generation, checker heuristics, testing, documentation, and deployment configs.
 
 ## Risks and How They Are Handled
 - **Modulo bias or predictable output:** avoided by using `Uint32Array`, `crypto.getRandomValues()`, and rejection sampling in `randInt()`, then verified across 1,000 generated passwords.
