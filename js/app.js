@@ -133,6 +133,7 @@
 
     document.getElementById("mode-passphrase").addEventListener("click", () => {
       state.mode = "passphrase";
+      document.getElementById("charset-error").textContent = "";
       updateModeUI();
       regenerate();
     });

@@ -90,25 +90,59 @@ window.KeyVault = window.KeyVault || {};
     return true;
   }
 
+  function shortText(text) {
+    if (text.length <= 24) {
+      return text;
+    }
+    return text.slice(0, 21) + "...";
+  }
+
   function findCommonMatch(password) {
     const lower = password.toLowerCase();
     const leetI = normaliseLeet(password, false);
     const leetL = normaliseLeet(password, true);
 
     if (COMMON_SET.has(lower)) {
-      return { text: password, kind: "exact" };
+      return { text: password, kind: "exact", prefix: "", suffix: "" };
     }
     if (COMMON_SET.has(leetI) || COMMON_SET.has(leetL)) {
-      return { text: password, kind: "leet" };
+      return { text: password, kind: "leet", prefix: "", suffix: "" };
     }
 
-    const stripped = lower.replace(/[^a-z]+$/g, "");
-    const strippedLeet = leetI.replace(/[^a-z]+$/g, "");
-    if (stripped.length >= 4 && COMMON_SET.has(stripped)) {
-      return { text: stripped, kind: "base" };
+    const baseMatch = lower.match(/^([^a-z]*)([a-z]{4,})([^a-z]*)$/);
+    if (baseMatch && COMMON_SET.has(baseMatch[2])) {
+      return { text: baseMatch[2], kind: "base", prefix: baseMatch[1], suffix: baseMatch[3] };
     }
-    if (strippedLeet.length >= 4 && COMMON_SET.has(strippedLeet)) {
-      return { text: strippedLeet, kind: "base-leet" };
+
+    const trailStripped = lower.replace(/[^a-z]+$/g, "");
+    if (trailStripped.length >= 4 && COMMON_SET.has(trailStripped)) {
+      return {
+        text: trailStripped,
+        kind: "base",
+        prefix: "",
+        suffix: lower.slice(trailStripped.length)
+      };
+    }
+
+    const trailLeet = leetI.replace(/[^a-z]+$/g, "");
+    if (trailLeet.length >= 4 && COMMON_SET.has(trailLeet)) {
+      return {
+        text: trailLeet,
+        kind: "base-leet",
+        prefix: "",
+        suffix: lower.slice(trailLeet.length)
+      };
+    }
+
+    const leadStripped = leetI.replace(/^[^a-z]+/g, "").replace(/[^a-z]+$/g, "");
+    if (leadStripped.length >= 4 && COMMON_SET.has(leadStripped)) {
+      const idx = leetI.indexOf(leadStripped);
+      return {
+        text: leadStripped,
+        kind: "base-leet",
+        prefix: lower.slice(0, idx),
+        suffix: lower.slice(idx + leadStripped.length)
+      };
     }
 
     return null;
@@ -333,7 +367,7 @@ window.KeyVault = window.KeyVault || {};
       tips.push("Replace the sequence \"" + sequences.join("\", \"") + "\" with unpredictable characters.");
     }
     if (repeats.length > 0) {
-      tips.push("Avoid repeating \"" + repeats.join("\", \"") + "\". Repeated characters add very little guessing effort.");
+      tips.push("Avoid repeating \"" + repeats.map(shortText).join("\", \"") + "\". Repeated characters add very little guessing effort.");
     }
     if (dates.length > 0) {
       tips.push("Remove the year or date \"" + dates.join("\", \"") + "\". Attackers try recent years and birthdays right away.");
@@ -426,18 +460,18 @@ window.KeyVault = window.KeyVault || {};
         effectiveBits += 1;
       }
       if (commonMatch.kind === "base" || commonMatch.kind === "base-leet") {
-        const tail = password.slice(commonMatch.text.length);
-        effectiveBits += estimateTailBits(tail);
+        effectiveBits += estimateTailBits(commonMatch.prefix);
+        effectiveBits += estimateTailBits(commonMatch.suffix);
       }
     } else {
       for (let i = 0; i < keyboard.length; i++) {
-        effectiveBits += 4 + (keyboard[i].length - 3) * 1.2;
+        effectiveBits += 4 + Math.log2(keyboard[i].length);
       }
       for (let i = 0; i < sequences.length; i++) {
-        effectiveBits += 4 + (sequences[i].length - 2) * 0.8;
+        effectiveBits += 4 + Math.log2(sequences[i].length);
       }
       for (let i = 0; i < repeats.length; i++) {
-        effectiveBits += 2 + (repeats[i].length - 1) * 0.5;
+        effectiveBits += 2 + Math.log2(repeats[i].length);
       }
       for (let i = 0; i < dates.length; i++) {
         effectiveBits += 7;
@@ -493,7 +527,7 @@ window.KeyVault = window.KeyVault || {};
       },
       {
         label: "Repeated characters",
-        value: repeats.length > 0 ? "Found: " + repeats.join(", ") : "None detected",
+        value: repeats.length > 0 ? "Found: " + repeats.map(shortText).join(", ") : "None detected",
         status: repeats.length > 0 ? "warn" : "good"
       },
       {

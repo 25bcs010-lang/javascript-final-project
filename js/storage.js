@@ -18,6 +18,8 @@ window.KeyVault = window.KeyVault || {};
     theme: "light"
   };
 
+  const ALLOWED_SEPARATORS = ["-", "_", ".", " ", "/"];
+
   function mergeSettings(raw) {
     if (!raw || typeof raw !== "object") {
       return {
@@ -39,13 +41,14 @@ window.KeyVault = window.KeyVault || {};
 
     const length = Number(raw.length);
     const words = Number(raw.passphraseWords);
+    const separator = ALLOWED_SEPARATORS.includes(raw.separator) ? raw.separator : "-";
 
     return {
       length: Number.isInteger(length) && length >= 8 && length <= 64 ? length : 16,
       sets,
       excludeSimilar: typeof raw.excludeSimilar === "boolean" ? raw.excludeSimilar : true,
       passphraseWords: Number.isInteger(words) && words >= 4 && words <= 6 ? words : 4,
-      separator: typeof raw.separator === "string" && raw.separator.length <= 2 ? raw.separator : "-",
+      separator,
       includeNumber: typeof raw.includeNumber === "boolean" ? raw.includeNumber : false,
       theme: raw.theme === "dark" ? "dark" : "light"
     };
