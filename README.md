@@ -83,7 +83,7 @@ Discarding values at or above `limit` removes modulo bias so every index from `0
 | `P@ssw0rd!2026` | 29 bits | 85 bits | Weak | less than a second |
 | `qwertyuiop` | 10 bits | 47 bits | Weak | instant |
 | `aaa1112026` | 14 bits | 52 bits | Weak | instant |
-| `abc123xyz` | 14 bits | 47 bits | Weak | instant |
+| `abc123xyz` | 17 bits | 47 bits | Weak | instant |
 | `summer2024` | 15 bits | 52 bits | Weak | instant |
 | `correcthorsebatterystaple` | 67 bits | 118 bits | Strong | 234 years |
 | `vK9#mP2@qR4!nW8&` | 105 bits | 105 bits | Very strong | trillions of years |
